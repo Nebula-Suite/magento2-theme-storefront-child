@@ -1,7 +1,7 @@
 # NFT child theme (fixture & starter)
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
-The child of `Nebula/Nft`, kept in the repository for two jobs.
+The child of `Nebula/Storefront`, kept in the repository for two jobs.
 
 First, it is the inheritance fixture for T-06. Every stack behaviour that resolves "from the
 theme" (the layout strip, the Vite manifest, the skin and variant registries, the CMS-JIT
@@ -15,7 +15,7 @@ in `registration.php`, `theme.xml` and `composer.json`, and delete the fixture v
 
 ## What the pieces demonstrate
 
-* `theme.xml` declares `<parent>Nebula/Nft</parent>`, which is ALL a child needs for the
+* `theme.xml` declares `<parent>Nebula/Storefront</parent>`, which is ALL a child needs for the
   stack to apply. The layout strip, skins, variants and the parent's built assets follow
   from the parent declaration; nothing is registered anywhere else.
 * `Magento_Theme/templates/variants/header/child-fixture.json` adds a header variant from the

@@ -6,6 +6,6 @@ use Magento\Framework\Component\ComponentRegistrar;
 
 ComponentRegistrar::register(
     ComponentRegistrar::THEME,
-    'frontend/Nebula/NftChild',
+    'frontend/Nebula/StorefrontChild',
     __DIR__
 );

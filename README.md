@@ -23,15 +23,17 @@ in `registration.php`, `theme.xml` and `composer.json`, and delete the fixture v
   parent's `compact.phtml` to stay small; a real child ships its own template beside the manifest
   and names it in `template`, or omits `template` and lets the `<type>/<key>.phtml` convention
   fill it in.
-* **Inheritance vs Custom Build**:
-  - **Zero-build (Default)**: A child that ships no `web/dist` automatically serves the parent's
-    Vite bundle.
-  - **Custom build**: When building custom styles or adding child templates, the child includes
-    `web/package.json`, `web/vite.config.ts`, and `web/css/source/app.css`. The Tailwind `@source`
-    directives in `app.css` scan both child and parent templates so that inherited parent variants
-    (megamenu, footers, headers) retain their utility classes in the compiled bundle.
+* **Inheritance vs own build**:
+  * **Zero build (default)**: a child that ships no `web/dist` serves the parent's Vite bundles.
+  * **Own build**: the child ships `web/package.json`, `web/vite.config.ts`, `web/css/source/app.css`
+    and `web/ts/*.ts`. It builds the parent's whole stylesheet and all five parent bundles
+    (`nft-core`, `nft-catalog`, `nft-customer`, `nft-cart`, `nft-orders`), so minicart, product page
+    and account scripts keep working. Your own CSS and scripts go on top.
 
-## Building Custom Styles in a Child Theme
+## Building your own styles
+
+Copy this package to `app/design/frontend/<Vendor>/<theme>` (or install it from `vendor/`), rename
+the theme, then:
 
 ```bash
 cd web/
@@ -39,8 +41,19 @@ npm install
 npm run build
 ```
 
-The output is written to `web/dist/` with a Vite manifest that Magento automatically resolves
-child-first through the theme fallback chain.
+The output is written to `web/dist/` with a Vite manifest that Magento resolves child first through
+the theme fallback chain. Commit `web/dist/`, a Composer install has no Node.
+
+How it works:
+
+* `vite.config.ts` finds the parent theme (`vendor/nebula/magento2-theme-storefront`, or the
+  monorepo sibling) by walking up from `web/`. Set `NEBULA_STOREFRONT_DIR` when yours is elsewhere.
+* `css/source/app.css` imports the parent's `app.css` as `@nebula/storefront/css/app.css`, adds
+  `@source` lines for your templates, and ends with your own rules. Edit below that line.
+* `ts/*.ts` re-export the five parent entries under the same manifest keys the templates look up.
+  Add your own code to one of them, or add a sixth entry in `vite.config.ts`.
+* Packages come from this theme's `node_modules`, not the parent's. `web/package.json` carries the
+  parent's exact Tailwind pins, and a CI check fails when the two drift.
 
 ## License
 

@@ -1,27 +1,6 @@
-@layer properties, theme, base, nft-prose, components, utilities;
+@import "@nebula/storefront/css/app.css";
 
-@import "tailwindcss";
-
-/*
- * Child theme Tailwind sources:
- * Scans both local child templates and parent theme templates (including variants).
- */
 @source "../../../**/*.phtml";
 @source "../../../**/*.json";
-@source "../../../../../vendor/nebula/magento2-theme-storefront/**/*.phtml";
-@source "../../../../../vendor/nebula/magento2-theme-storefront/**/*.json";
-@source "../../../magento2-theme-storefront/**/*.phtml";
-@source "../../../magento2-theme-storefront/**/*.json";
 
-/* Import parent tokens and styles */
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/tokens.css" layer(base);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/authored-content.css";
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/pdp-info.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/gallery.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/lightbox.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/pdp.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/panels.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/swatch.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/cookie-notice.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/components/toast-dismiss.css" layer(components);
-@import "../../../../../vendor/nebula/magento2-theme-storefront/web/css/reduced-motion.css" layer(utilities);
+/* Your own styles go below. They load after the whole parent stylesheet. */

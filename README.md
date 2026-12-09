@@ -1,11 +1,11 @@
-# NFT child theme (fixture & starter)
+# Nebula Storefront child theme (fixture & starter)
 ![Nebula Theme](https://img.shields.io/badge/Nebula-Theme-0E6B68) ![Free](https://img.shields.io/badge/Edition-Free-1C6B45)
 
 The child of `Nebula/Storefront`, kept in the repository for two jobs.
 
 First, it is the inheritance fixture for T-06. Every stack behaviour that resolves "from the
 theme" (the layout strip, the Vite manifest, the skin and variant registries, the CMS-JIT
-compile input) must treat a child of NFT as NFT, and this package is what the smoke suite
+compile input) must treat a child of Nebula Storefront as Nebula Storefront, and this package is what the smoke suite
 activates to prove that: one shell and no stock markers with the child active, the parent's
 bundle served when the child ships no `web/dist`, and the header variant below listed without
 the parent having been touched.

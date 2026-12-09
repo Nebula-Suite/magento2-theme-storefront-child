@@ -1,6 +1,6 @@
 {
     "name": "nebula/magento2-theme-storefront-child",
-    "description": "Minimal child theme of NFT. The T-06 inheritance fixture, and the template for building one.",
+    "description": "Minimal child theme of Nebula Storefront. The T-06 inheritance fixture, and the template for building one.",
     "config": {
         "sort-packages": true
     },

@@ -8,7 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 /**
  * Finds the parent theme package from this web/ directory. Works from app/design/frontend/<Vendor>/<theme>/web,
- * from vendor/<vendor>/<theme>/web and from the nebula-frontend monorepo. NEBULA_STOREFRONT_DIR overrides it.
+ * from vendor/<vendor>/<theme>/web and from the nebula-storefront monorepo. NEBULA_STOREFRONT_DIR overrides it.
  *
  * @returns {string} Absolute path of the parent theme package.
  */

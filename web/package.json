@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "vite build"
   },
-  "//tailwind-pin": "The three tailwindcss packages are EXACT and identical, as in the parent theme. tools/child-parity.mjs in nebula-frontend fails when this file drifts from the parent's pins.",
+  "//tailwind-pin": "The three tailwindcss packages are EXACT and identical, as in the parent theme. tools/child-parity.mjs in nebula-storefront fails when this file drifts from the parent's pins.",
   "devDependencies": {
     "@fylgja/badge": "^2.1.0",
     "@fylgja/base": "^2.2.0",
